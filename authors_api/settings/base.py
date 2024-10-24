@@ -9,6 +9,7 @@ env = environ.Env()
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 
 
+
 APP_DIR = ROOT_DIR / "core_apps"
 
 DEBUG = env.bool("DJANGO_DEBUG", False)

@@ -12,7 +12,20 @@ DEBUG = True
 
 ALLOWED_HOSTS = ["*"]
 
-CSRF_TRUSTED_ORIGINS = ["http://localhost:9090"]
+CSRF_TRUSTED_ORIGINS = [
+    'http://192.168.178.145:8000',
+    'http://192.168.178.145:8080',
+    'http://192.168.178.145:9090',
+    'http://192.168.178.145:9555',
+    'http://localhost:*',
+    ]
+CORS_ORIGIN_WHITELIST = [
+    'http://localhost:8000',
+    'http://localhost:8080',
+    'http://localhost:9090',
+    'http://localhost:9555',
+]
+
 
 EMAIL_BACKEND = "djcelery_email.backends.CeleryEmailBackend"
 EMAIL_HOST = env("EMAIL_HOST", default="mailhog")

@@ -92,6 +92,8 @@ services:
             dockerfile: Dockerfile
         ports:
             - "9090:80"
+            - "8080:80"
+            - "9555:80"
         networks:
             - authors-api            
 

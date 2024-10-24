@@ -15,6 +15,8 @@ DEBUG = env.bool("DJANGO_DEBUG", False)
 # Application definition
 
 DJANGO_APPS = [
+    "jazzmin",
+    
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -148,6 +150,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CORS_URLS_REGEX = r"^api/.*$"
 
+AUTH_USER_MODEL = "users.User"
+
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
@@ -165,4 +169,13 @@ LOGGING = {
         }
     },
     "root": {"level": "INFO", "handlers": ["console"]},
+}
+
+JAZZMIN_SETTINGS = {
+    # "site_title": "DJRSTAPIs",
+    "site_header": "DjoRESTfulAPIs",
+    "site_brand": "Django RESTful APIs...",
+    # "site_logo": "images/logo.jpg",
+    "copyright": "Mpofu Solutions Ltd - All RIght Reserverd © Copyright 2024",
+    # "order_with_respect_to": ["core", 'userauths', "transactions" , 'addon', 'blog']
 }

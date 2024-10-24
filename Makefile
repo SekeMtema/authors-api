@@ -32,7 +32,7 @@ dcvolume:
 	docker volume inspect src_local_postgres_data
 
 dcauthors-db:
-	docker compose -f local.yml exec postgres psql --username=seke --dbname=authors-live
+	docker compose -f local.yml exec postgres psql --username=alphaogilo --dbname=authors-live
 
 dcflake8:
 	docker compose -f local.yml exec api flake8 .

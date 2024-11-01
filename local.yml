@@ -32,6 +32,15 @@ services:
         networks:
             - authors-api
 
+    pgadmin:
+        image: dpage/pgadmin4
+        env_file:
+            - ./.envs/.local/.postgres
+        ports:
+        - "8051:8051"
+        depends_on:
+        - postgres        
+
     mailhog:
         image: mailhog/mailhog:v1.0.0
         container_name: mailhog

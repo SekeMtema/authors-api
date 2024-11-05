@@ -41,7 +41,9 @@ THIRD_PARTY_APPS = [
     "allauth.socialaccount",
     "dj_rest_auth",
     "dj_rest_auth.registration",
-    "taggit",   
+    "taggit",
+    "django_elasticsearch_dsl",
+    "django_elasticsearch_dsl_drf",
 
 ]
 
@@ -53,6 +55,7 @@ LOCAL_APPS = [
     "core_apps.ratings",
     "core_apps.bookmarks",
     "core_apps.responses",
+    "core_apps.search",
 
 ]
 

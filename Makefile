@@ -55,4 +55,12 @@ dcisort-diff:
 dcisort:
 	docker compose -f local.yml exec api isort . --skip venv --skip migrations
 
+dcsearchindex:
+	docker compose -f local.yml exec api python manage.py search_index --create
+
+dcsrchndxpopulate:
+	docker compose -f local.yml exec api python manage.py search_index --populate
+
+dcsrchndxrebuild:
+	docker compose -f local.yml exec api python manage.py search_index --rebuild
 

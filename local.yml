@@ -39,7 +39,9 @@ services:
         ports:
         - "8051:8051"
         depends_on:
-        - postgres        
+        - postgres
+        networks:
+            - authors-api                
 
     mailhog:
         image: mailhog/mailhog:v1.0.0

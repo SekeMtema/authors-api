@@ -108,4 +108,3 @@ class ClapArticleView(generics.CreateAPIView, generics.DestroyAPIView):
             {"detail": "Clap removed from article"},
             status=status.HTTP_204_NO_CONTENT,
         )
-

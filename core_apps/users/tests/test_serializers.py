@@ -39,8 +39,8 @@ def test_to_representation_super_user(super_user):
 def test_custom_register_serializer(mock_request):
     valid_data = {
         "email": "test@example.com",
-        "first_name": "John",
-        "last_name": "Doe",
+        "first_name": "Sekeramai",
+        "last_name": "Mhofu",
         "password1": "test_password",
         "password2": "test_password",
     }
@@ -54,8 +54,8 @@ def test_custom_register_serializer(mock_request):
 
     invalid_data = {
         "email": "test@example.com",
-        "first_name": "John",
-        "last_name": "Doe",
+        "first_name": "Sekeramai",
+        "last_name": "Mhofu",
         "password1": "test_password",
         "password2": "wrong_password",
     }

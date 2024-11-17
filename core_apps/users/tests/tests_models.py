@@ -45,8 +45,8 @@ def test_get_short_name(normal_user):
 
 @pytest.mark.django_db
 def test_update_user(normal_user):
-    new_first_name = "John"
-    new_last_name = "Doe"
+    new_first_name = "Seke"
+    new_last_name = "Mhofu"
     normal_user.first_name = new_first_name
     normal_user.last_name = new_last_name
     normal_user.save()

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-if [ -z "$DEPLOYMENT_IP_ADDRESS" ]
+if [ -z "$DEPLOYMENT_IP_ADDRESS --port 2169" ]
 then
   echo "DEPLOYMENT_IP_ADDRESS not defined"
   exit 0
@@ -9,7 +9,7 @@ fi
 git archive --format tar --output ./project.tar main
 
 echo 'Uploading project.......:-)...Be Patient!'
-rsync ./project.tar root@$DEPLOYMENT_IP_ADDRESS:/tmp/project.tar
+rsync ./project.tar root@$DEPLOYMENT_IP_ADDRESS --port 2169:/tmp/project.tar
 echo 'Upload complete...:-)'
 
 echo 'Building the image...'

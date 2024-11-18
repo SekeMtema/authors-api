@@ -13,7 +13,7 @@ rsync -avz -e 'ssh -p 2169' -dr ./project.tar root@$DEPLOYMENT_IP_ADDRESS:/tmp/p
 echo 'Upload complete...:-)'
 
 echo 'Building the image...'
-ssh -e ssh -p 2169 -o StrictHostKeyChecking=no root@$DEPLOYMENT_IP_ADDRESS << 'ENDSSH'
+ssh -o StrictHostKeyChecking=no root@$DEPLOYMENT_IP_ADDRESS -p 2169 << 'ENDSSH'
   mkdir -p /app
   rm -rf /app/* && tar -xf /tmp/project.tar -C /app
   docker compose -f /app/production.yml up --build -d --remove-orphans

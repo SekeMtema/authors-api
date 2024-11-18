@@ -1,6 +1,6 @@
 #!/bin/bash
 
-if [ -z "$DEPLOYMENT_IP_ADDRESS --port 2169" ]
+if [ -z "$DEPLOYMENT_IP_ADDRESS" -p 2169 ]
 then
   echo "DEPLOYMENT_IP_ADDRESS not defined"
   exit 0
@@ -9,11 +9,11 @@ fi
 git archive --format tar --output ./project.tar main
 
 echo 'Uploading project.......:-)...Be Patient!'
-rsync ./project.tar root@$DEPLOYMENT_IP_ADDRESS --port 2169:/tmp/project.tar
+rsync ./project.tar root@$DEPLOYMENT_IP_ADDRESS:/tmp/project.tar
 echo 'Upload complete...:-)'
 
 echo 'Building the image...'
-ssh -o StrictHostKeyChecking=no root@$DEPLOYMENT_IP_ADDRESS << 'ENDSSH'
+ssh -o StrictHostKeyChecking=no root@$DEPLOYMENT_IP_ADDRESS -p 2169 << 'ENDSSH'
   mkdir -p /app
   rm -rf /app/* && tar -xf /tmp/project.tar -C /app
   docker compose -f /app/production.yml up --build -d --remove-orphans

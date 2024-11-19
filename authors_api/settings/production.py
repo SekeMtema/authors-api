@@ -4,11 +4,13 @@ from .base import env
 ADMINS = [("Chenjerai Motsi Samvura ", "mpofusolutions@gmail.com")]
 
 # TODO add domain names of the production server
-CSRF_TRUSTED_ORIGINS = ["https://samvura.com"]
+
+
+CSRF_TRUSTED_ORIGINS = ["https://restapis.samvura.com"]
 
 SECRET_KEY = env("DJANGO_SECRET_KEY")
 
-ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=["samvura.com"])
+ALLOWED_HOSTS = env.list ["DJANGO_ALLOWED_HOSTS", default=["restapis.samvura.com"])
 
 ADMIN_URL = env("DJANGO_ADMIN_URL")
 

@@ -5,12 +5,30 @@ ADMINS = [("Chenjerai Motsi Samvura ", "mpofusolutions@gmail.com")]
 
 # TODO add domain names of the production server
 
+ALLOWED_HOSTS = ["*"]
 
-CSRF_TRUSTED_ORIGINS = ["https://restapis.samvura.com"]
+CSRF_TRUSTED_ORIGINS = [
+    "http://192.168.178.145:1998",
+    "http://192.168.178.145:8000",
+    "http://192.168.178.145:8080",
+    "http://192.168.178.145:9090",
+    "http://192.168.178.145:9555",
+    "http://localhost:*",
+]
+CORS_ORIGIN_WHITELIST = [
+    "http://localhost:1998",
+    "http://localhost:8000",
+    "http://localhost:8080",
+    "http://localhost:9090",
+    "http://localhost:9555",
+]
+
+
+#CSRF_TRUSTED_ORIGINS = ["https://restapis.samvura.com"]
 
 SECRET_KEY = env("DJANGO_SECRET_KEY")
 
-ALLOWED_HOSTS = env.list ["DJANGO_ALLOWED_HOSTS", default=["restapis.samvura.com"])
+#ALLOWED_HOSTS = env.list ["DJANGO_ALLOWED_HOSTS", default=["restapis.samvura.com"])
 
 ADMIN_URL = env("DJANGO_ADMIN_URL")
 

@@ -1,3 +1,7 @@
+project.tar
+*.tar
+*.tgz
+*.zip
 .vscode
 .idea
 .coverage*

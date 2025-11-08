@@ -19,7 +19,7 @@ services:
       - "81:81"
     labels:
       - traefik.enable=true
-      - traefik.http.routers.nginx.rule=Host(`nginx.samvura.com`) || Host(`www.nginx.samvura.com`)
+      - traefik.http.routers.nginx.rule=Host(`nginx.restapis.samvura.com`) || Host(`www.nginx.restapis.samvura.com`)
       - traefik.http.services.nginx.loadbalancer.server.port=80
       
       # next lines are optional to redirect www to non-www
